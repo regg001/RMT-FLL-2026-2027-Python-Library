@@ -40,8 +40,8 @@ class Robot:
     """Robot control wrapper for motion and PID heading corrections."""
 
     # ── Wheel Geometry ───────────────────────────────────────────────────────
-    WHEEL_DIAMETER = 62.3
-    AXLE_TRACK     = 114
+    WHEEL_DIAMETER = 62.3 #(mm)
+    AXLE_TRACK     = 146.05 # old value is 114 (mm)
 
     # ── Timing ───────────────────────────────────────────────────────────────
     SETTLE_TIME = 300
