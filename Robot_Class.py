@@ -85,7 +85,7 @@ class Robot:
     PIVOT_KI = 0.05
 
     # ── Curve Turn PID ───────────────────────────────────────────────────────
-    CURVE_KP = 6.84
+    CURVE_KP = 6.835
     CURVE_KD = 12
     CURVE_KI = 0.05
 
