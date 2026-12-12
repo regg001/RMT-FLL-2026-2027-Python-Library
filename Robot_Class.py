@@ -53,8 +53,8 @@ class Robot:
     TURN_MIN_FLOOR   = 18  # tank floor at target (lowest dc that still rotates)
     PIVOT_FLOOR      = 28
     PIVOT_MIN_FLOOR  = 23
-    CURVE_FLOOR      = 25
-    CURVE_MIN_FLOOR  = 12
+    CURVE_FLOOR      = 28
+    CURVE_MIN_FLOOR  = 18
     FLOOR_ZONE       = 4    # degrees over which floor fades from full to MIN
 
     TURN_BAND = 0.7         # on-target band (deadband + settle check)
@@ -85,11 +85,11 @@ class Robot:
     PIVOT_KI = 0.05
 
     # ── Curve Turn PID ───────────────────────────────────────────────────────
-    CURVE_KP = 3.0
-    CURVE_KD = 8.0
-    CURVE_KI = 0.06
+    CURVE_KP = 6.84
+    CURVE_KD = 12
+    CURVE_KI = 0.05
 
-    def __init__(self, left_port=Port.A, right_port=Port.B, attach_ports=()):
+    def __init__(self, left_port=Port.C, right_port=Port.D, attach_ports=()):
         """
         attach_ports: optional list of attachment ports, e.g. (Port.F, Port.B).
         Each is registered with CLOCKWISE direction. For a reversed motor,
