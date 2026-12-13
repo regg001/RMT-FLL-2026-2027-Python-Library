@@ -3,11 +3,23 @@ from Robot_Class import Robot, Port
 def main():
     bot = Robot()
     bot.gyro_reset()
-   # bot.straight(400,200)
-    bot.turn_curve(90, 50, 0.5)
+    bot.straight(525,250)
+    bot.turn_tank(-70,50)
+    bot.turn_tank(0,50)
+    bot.straight(-650,2000)  
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     bot.print_diagnostic_report()
   
-
 if __name__ == "__main__":
     main()
