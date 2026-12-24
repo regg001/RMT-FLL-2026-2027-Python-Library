@@ -17,44 +17,44 @@
 		<div class="container-fluid">
 
 			<!-- Logo/Brand -->
-			<a class="navbar-brand" href="#">
+			<a class="navbar-brand" href="teamProfile.html">
 				<img src="Images/BIOGLOWlogo.png" alt="Logo" width="50" height="40" class="d-inline-block align-text-center">
-				Team R.M.T.
 			</a>
 			<!---------------->
 
 			<!-- Main Content/Drawer -->
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTopDrawer"
 				aria-controls="navbarTopDrawer" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon" aria-hidden="true"></span>
+				<span class="navbar-toggler-icon"></span>
 			</button>
-			<dialog class="drawer drawer-top" tabindex="-1" id="navbarTopDrawer" aria-labelledby="navbarTopDrawerLabel">
+			<div class="collapse navbar-collapse" id="navbarTopDrawer">
 				<div class="drawer-header">
 					<h5 class="drawer-title" id="navbarTopDrawerLabel">Navigation</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
 				</div>
 				<!-- Drawer Close -->
 				<div class="drawer-body">
-					<ul class="navbar-nav me-auto mb-2 md:mb-0 mx-auto">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
 						<li class="nav-item">
-							<a class="nav-link" href="teamProfile.html">Team Profile</a>
+							<a class="nav-link active" aria-current="page" href="teamProfile.html">Team Profile</a>
 						</li>
-						<li class="nav-item">
-							<button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Robot
-								Game</button>
-							<div class="menu">
-								<a class="menu-item" href="#">Game Plan</a>
-								<hr class="menu-divider">
-								<a class="menu-item" href="#">Robot Design</a>
-								<a class="menu-item" href="#">Programming</a>
-							</div>
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+								Robot Game
+							</a>
+							<ul class="dropdown-menu">
+								<li><a class="dropdown-item" href="#">Game Plan</a></li>
+								<hr class="dropdown-divider">
+								<li><a class="dropdown-item" href="#">Robot Design</a></li>
+								<li><a class="dropdown-item" href="#">Programming</a></li>
+							</ul>
 						</li>
 						<li class="nav-item">
 							<a class="nav-link" href="#">Innovation Project</a>
 						</li>
 					</ul>
 				</div>
-			</dialog>
+			</div>
 			<!-- Content Close -->
 		</div>
 	</nav>
