@@ -2,7 +2,7 @@
   GLOBAL VARIABLES (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
 :root {
-  --bs-body-font-family: 'Poppins', sans-serif;
+  --bs-body-font-family: 'Poppins', sans-serif; /*Sets font family for all pages and elements*/
 }
 
 /*---------------------------------------------------------------------------
@@ -24,8 +24,6 @@
     }
   }
 }
-
-
 
 
 /*---------------------------------------------------------------------------
