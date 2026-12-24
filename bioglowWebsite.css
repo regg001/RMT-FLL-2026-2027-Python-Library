@@ -1,13 +1,24 @@
 /*---------------------------------------------------------------------------
   GLOBAL VARIABLES (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
-
+:root {
+  --bs-body-font-family: 'Poppins', sans-serif;
+}
 
 /*---------------------------------------------------------------------------
   NAVBAR FORMATTING (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
+.navbar{
+  background-color: #30580B !important; /*Sets the bg color of the main navbar*/
+}
 
+.dropdown-menu{
+  background-color: #30580B !important; /*Sets the bg color of the dropdown menu (Robot Game)*/
+}
 
+.navbar-toggler{
+  z-index: 1050; /*Ensures the toggler button is above other elemets, keeping it responsive*/
+}
 /*---------------------------------------------------------------------------
   TEAM PROFILE (For teamprofile.html)
 -----------------------------------------------------------------------------*/
