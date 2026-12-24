@@ -13,11 +13,12 @@
 
   .dropdown-menu{
     background-color: #30580B !important; /*Sets the bg color of the dropdown menu (Robot Game)*/
+    --bs-dropdown-link-hover-bg: #ffffff33 !important; /*Sets the hover color of the dropdown item(s)*/
   }
   
   .navbar-toggler{
   z-index: 1050; /*Ensures the toggler button is above other elemets, keeping it responsive*/
-  
+
     .navbar-toggler-icon{
     filter:brightness(0) invert(1); /*Changes the color of the toggler icon to white*/
     }
