@@ -30,32 +30,82 @@
   TEAM PROFILE (For teamprofile.html)
 -----------------------------------------------------------------------------*/
 .teamProfile {
-  .bg-img {
-    min-height:60vh;
-		background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url('Images/Image Carousel/Unearthed_teamphoto.jpg');
-		background-size:cover;
-		background-position:center;
+  section.Opening {
+    .bg-img {
+      min-height:60vh;
+		  background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url('Images/Image Carousel/Unearthed_teamphoto.jpg');
+		  background-size:cover;
+		  background-position:center;
 
-    .overlay-heading {
-      font-size: clamp(2rem, 5vw, 4.5rem);
+      .overlay-heading {
+        font-size: clamp(2rem, 5vw, 4.5rem);
+      }
+
+      .overlay-subtext {
+        font-size: clamp(1rem, 2vw, 1.5rem);
+      }
     }
 
-    .overlay-subtext {
-      font-size: clamp(1rem, 2vw, 1.5rem);
+    .btn-rmt-yellow {                         /* Custom button class for buttons in overlay */
+    font-size: clamp(0.9rem, 1.5vw, 1rem);   /* Applies text scaling to buttons */     
+    --bs-btn-color: #212529;               /* Text Color */
+    --bs-btn-bg: #fff0a2ff;                /* Base background color (original) */
+    --bs-btn-border-color: #f2df7e;        /* Border color */
+    --bs-btn-hover-color: #212529;
+    --bs-btn-hover-bg: #ffe76e;            /* Darkens yellow on hover */
+    --bs-btn-hover-border-color: #ebd04d;
+    --bs-btn-active-color: #212529;
+    --bs-btn-active-bg: #ffdf42;           /* Darkens yellow when clicked */
+    --bs-btn-active-border-color: #e0c128;
+    --bs-btn-focus-shadow-rgb: 242, 223, 126;
     }
   }
 
-  .btn-rmt-yellow {                         /* Custom button class for buttons in overlay */
-  font-size: clamp(0.9rem, 1.5vw, 1rem);   /* Applies text scaling to buttons */     
-  --bs-btn-color: #212529;               /* Text Color */
-  --bs-btn-bg: #fff0a2ff;                /* Base background color (original) */
-  --bs-btn-border-color: #f2df7e;        /* Border color */
-  --bs-btn-hover-color: #212529;
-  --bs-btn-hover-bg: #ffe76e;            /* Darkens yellow on hover */
-  --bs-btn-hover-border-color: #ebd04d;
-  --bs-btn-active-color: #212529;
-  --bs-btn-active-bg: #ffdf42;           /* Darkens yellow when clicked */
-  --bs-btn-active-border-color: #e0c128;
-  --bs-btn-focus-shadow-rgb: 242, 223, 126;
+section.Member-Profiles {
+  #carouselProfiles :is(.carousel-control-prev, .carousel-control-next) { /* Styles both the prev and next BUTTONS */
+    opacity: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #fff0a2ff;
+    transition: background-color 0.2s ease, transform 0.2s ease;
   }
+
+  #carouselProfiles :is(.carousel-control-prev, .carousel-control-next):hover { /* Styles both the prev and next BUTTONS on hover */
+    background-color: #ffe76e;
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  #carouselProfiles .carousel-control-prev { /* Styles ONLY the prev BUTTON */
+    left: 0.75rem;
+  }
+
+  #carouselProfiles .carousel-control-next { /* Styles ONLY the next BUTTON */
+    right: 0.75rem;
+  }
+
+  #carouselProfiles :is(.carousel-control-prev-icon, .carousel-control-next-icon) { /* Styles both the prev and next ICONS */
+    display: block;
+    flex-shrink: 0;
+    background-image: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-top: 3px solid #30580B;
+    border-right: 3px solid #30580B;
+  }
+
+  /* Rotate left for Previous */
+  #carouselProfiles .carousel-control-prev-icon { /* Styles ONLY the prev ICON */
+    transform: translateX(2px) rotate(-135deg);
+  }
+
+  #carouselProfiles .carousel-control-next-icon { /* Styles ONLY the next ICON */
+    transform: translateX(-2px) rotate(45deg);
+  }
+}
+
+
 }
