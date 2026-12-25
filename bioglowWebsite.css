@@ -1,6 +1,7 @@
 /*---------------------------------------------------------------------------
   GLOBAL VARIABLES (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
+@import url('https://googleapis.com');
 :root {
   --bs-body-font-family: 'Poppins', sans-serif; /*Sets font family for all pages and elements*/
 }
@@ -63,9 +64,43 @@
 
   section.Member-Profiles {
     #carouselProfiles {
+      width:90%;
+      max-width: 650px;
+      touch-action: pan-y;
+
+      @media (min-width: 992px) {
+        width: 45vw;
+      }
+
+      .card img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        object-position: top center;
+
+        @media (min-width: 762px) {
+          max-height: none;
+        }
+      }
+
       .card-body {
         background-color: #fff0a2ff; /* Sets the background color of the card body */
         height: 100%; /* Ensures the card body takes up the full height of the card */
+      }
+
+      .carousel-indicators {
+        position: absolute; 
+        margin-top: 0.5rem;
+
+        [data-bs-target] {
+          background-color: #30580B; /* Sets the color of the carousel indicators */
+          opacity: 0.35;
+        }
+
+        .active {
+          background-color: #30580B; /* Sets the color of the active carousel indicator */
+          opacity: 1;
+        }
       }
 
       :is(.carousel-control-prev, .carousel-control-next) { /* Styles both the prev and next BUTTONS */
@@ -104,11 +139,11 @@
       }
 
       /* Rotate left for Previous */
-      :is(.carousel-control-prev-icon) { /* Styles ONLY the prev ICON */
+      .carousel-control-prev-icon { /* Styles ONLY the prev ICON */
         transform: translateX(2px) rotate(-135deg);
       }
 
-      :is(.carousel-control-next-icon) { /* Styles ONLY the next ICON */
+      .carousel-control-next-icon { /* Styles ONLY the next ICON */
         transform: translateX(-2px) rotate(45deg);
       }
     }
