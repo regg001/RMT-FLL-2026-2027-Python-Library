@@ -65,7 +65,7 @@
   section.Member-Profiles {
     #carouselProfiles {
       width:90%;
-      max-width: 650px;
+      max-width: 40vw;
       touch-action: pan-y;
 
       @media (min-width: 992px) {
