@@ -9,18 +9,18 @@
   NAVBAR FORMATTING (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
 .navbar{
-  background-color: #30580B !important; /*Sets the bg color of the main navbar*/
+  background-color: #30580B !important; /* Sets the bg color of the main navbar */
 
   .dropdown-menu{
-    background-color: #30580B !important; /*Sets the bg color of the dropdown menu (Robot Game)*/
-    --bs-dropdown-link-hover-bg: #ffffff33 !important; /*Sets the hover color of the dropdown item(s)*/
+    background-color: #30580B !important; /* Sets the bg color of the dropdown menu (Robot Game) */
+    --bs-dropdown-link-hover-bg: #ffffff33 !important; /* Sets the hover color of the dropdown item(s) */
   }
   
   .navbar-toggler{
-  z-index: 1050; /*Ensures the toggler button is above other elemets, keeping it responsive*/
+  z-index: 1050; /*E nsures the toggler button is above other elemets, keeping it responsive */
 
     .navbar-toggler-icon{
-    filter:brightness(0) invert(1); /*Changes the color of the toggler icon to white*/
+    filter:brightness(0) invert(1); /* Changes the color of the toggler icon to white */
     }
   }
 }
@@ -29,3 +29,33 @@
 /*---------------------------------------------------------------------------
   TEAM PROFILE (For teamprofile.html)
 -----------------------------------------------------------------------------*/
+.teamProfile {
+  .bg-img {
+    min-height:60vh;
+		background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url('Images/Image Carousel/Unearthed_teamphoto.jpg');
+		background-size:cover;
+		background-position:center;
+
+    .overlay-heading {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+    }
+
+    .overlay-subtext {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+    }
+  }
+
+  .btn-rmt-yellow {                         /* Custom button class for buttons in overlay */
+  font-size: clamp(0.9rem, 1.5vw, 1rem);   /* Applies text scaling to buttons */     
+  --bs-btn-color: #212529;               /* Text Color */
+  --bs-btn-bg: #fff0a2ff;                /* Base background color (original) */
+  --bs-btn-border-color: #f2df7e;        /* Border color */
+  --bs-btn-hover-color: #212529;
+  --bs-btn-hover-bg: #ffe76e;            /* Darkens yellow on hover */
+  --bs-btn-hover-border-color: #ebd04d;
+  --bs-btn-active-color: #212529;
+  --bs-btn-active-bg: #ffdf42;           /* Darkens yellow when clicked */
+  --bs-btn-active-border-color: #e0c128;
+  --bs-btn-focus-shadow-rgb: 242, 223, 126;
+  }
+}
