@@ -91,11 +91,13 @@
         .card-title {
           font-size: clamp(1.1rem, 2.5vw, 1.5rem);
           margin-bottom: clamp(0.35rem, 1vw, 0.75rem);
+          color:#30580B;
         }
 
         .card-text {
           font-size: clamp(0.85rem, 1.8vw, 1.1rem);
           margin-bottom: clamp(0.35rem, 1vw, 0.75rem);
+          color:#30580B;
         }
       }
 
