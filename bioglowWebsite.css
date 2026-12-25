@@ -61,51 +61,56 @@
     }
   }
 
-section.Member-Profiles {
-  #carouselProfiles :is(.carousel-control-prev, .carousel-control-next) { /* Styles both the prev and next BUTTONS */
-    opacity: 1;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: #fff0a2ff;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+  section.Member-Profiles {
+    #carouselProfiles {
+      .card-body {
+        background-color: #fff0a2ff; /* Sets the background color of the card body */
+        height: 100%; /* Ensures the card body takes up the full height of the card */
+      }
+
+      :is(.carousel-control-prev, .carousel-control-next) { /* Styles both the prev and next BUTTONS */
+        opacity: 1;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #30580B;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      :is(.carousel-control-prev, .carousel-control-next):hover { /* Styles both the prev and next BUTTONS on hover */
+        background-color: #213d07;
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .carousel-control-prev { /* Styles ONLY the prev BUTTON */
+        left: 0.75rem;
+      }
+
+      .carousel-control-next { /* Styles ONLY the next BUTTON */
+        right: 0.75rem;
+      }
+
+      :is(.carousel-control-prev-icon, .carousel-control-next-icon) { /* Styles both the prev and next ICONS */
+        display: block;
+        flex-shrink: 0;
+        background-image: none;
+        width: 0.85rem;
+        height: 0.85rem;
+        border-top: 3px solid #fff0a2ff;
+        border-right: 3px solid #fff0a2ff;
+      }
+
+      /* Rotate left for Previous */
+      :is(.carousel-control-prev-icon) { /* Styles ONLY the prev ICON */
+        transform: translateX(2px) rotate(-135deg);
+      }
+
+      :is(.carousel-control-next-icon) { /* Styles ONLY the next ICON */
+        transform: translateX(-2px) rotate(45deg);
+      }
+    }
   }
-
-  #carouselProfiles :is(.carousel-control-prev, .carousel-control-next):hover { /* Styles both the prev and next BUTTONS on hover */
-    background-color: #ffe76e;
-    transform: translateY(-50%) scale(1.06);
-  }
-
-  #carouselProfiles .carousel-control-prev { /* Styles ONLY the prev BUTTON */
-    left: 0.75rem;
-  }
-
-  #carouselProfiles .carousel-control-next { /* Styles ONLY the next BUTTON */
-    right: 0.75rem;
-  }
-
-  #carouselProfiles :is(.carousel-control-prev-icon, .carousel-control-next-icon) { /* Styles both the prev and next ICONS */
-    display: block;
-    flex-shrink: 0;
-    background-image: none;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-top: 3px solid #30580B;
-    border-right: 3px solid #30580B;
-  }
-
-  /* Rotate left for Previous */
-  #carouselProfiles .carousel-control-prev-icon { /* Styles ONLY the prev ICON */
-    transform: translateX(2px) rotate(-135deg);
-  }
-
-  #carouselProfiles .carousel-control-next-icon { /* Styles ONLY the next ICON */
-    transform: translateX(-2px) rotate(45deg);
-  }
-}
-
-
 }
