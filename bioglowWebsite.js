@@ -21,6 +21,36 @@ const initNavbarDropdowns = () => {
 };
 
 /*-----------------------------------------------------------
+MOBILE DRAWER ANCHOR SCROLL FIX (Prevents overshoot when menu collapses)
+-----------------------------------------------------------*/
+const initMobileAnchorScroll = () => {
+  const drawer = document.getElementById('navbarTopDrawer');
+  if (!drawer) return;
+
+  drawer.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      //Only intercept whe the mobile drawer is expanded
+      if (window.innerWidth < 768 && drawer.classList.contains('show')) {
+        e.preventDefault();
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(drawer);
+
+        drawer.addEventListener('hidden.bs.collapse', () => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start'});
+        }, { once: true });
+
+        bsCollapse.hide();
+      }
+    });
+  });
+};
+
+/*-----------------------------------------------------------
   EQUALIZED CAROUSEL HANDLER (Applies to all listed carousel IDs)
 -----------------------------------------------------------*/
 const initEqualizedCarousel = (carouselId) => {
@@ -94,4 +124,6 @@ const initEqualizedCarousel = (carouselId) => {
 /*-----------------------------------------------------------
   INITIALIZE COMPONENTS
 -----------------------------------------------------------*/
+initNavbarDropdowns();
+initMobileAnchorScroll();
 ['carouselProfiles', 'sharingOutreach'].forEach(initEqualizedCarousel);
