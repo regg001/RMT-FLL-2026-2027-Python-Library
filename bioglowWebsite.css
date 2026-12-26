@@ -8,6 +8,27 @@
   /* Sets font family for all pages and elements */
 }
 
+.btn-rmt-yellow {
+  /* Custom button class for buttons in overlay */
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  /* Applies text scaling to buttons */
+  --bs-btn-color: #212529;
+  /* Text Color */
+  --bs-btn-bg: #fff0a2ff;
+  /* Base background color (original) */
+  --bs-btn-border-color: #f2df7e;
+  /* Border color */
+  --bs-btn-hover-color: #212529;
+  --bs-btn-hover-bg: #ffe76e;
+  /* Darkens yellow on hover */
+  --bs-btn-hover-border-color: #ebd04d;
+  --bs-btn-active-color: #212529;
+  --bs-btn-active-bg: #ffdf42;
+  /* Darkens yellow when clicked */
+  --bs-btn-active-border-color: #e0c128;
+  --bs-btn-focus-shadow-rgb: 242, 223, 126;
+}
+
 /*---------------------------------------------------------------------------
   NAVBAR FORMATTING (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
@@ -105,27 +126,6 @@ html {
       .overlay-subtext {
         font-size: clamp(1rem, 2vw, 1.5rem);
       }
-    }
-
-    .btn-rmt-yellow {
-      /* Custom button class for buttons in overlay */
-      font-size: clamp(0.9rem, 1.5vw, 1rem);
-      /* Applies text scaling to buttons */
-      --bs-btn-color: #212529;
-      /* Text Color */
-      --bs-btn-bg: #fff0a2ff;
-      /* Base background color (original) */
-      --bs-btn-border-color: #f2df7e;
-      /* Border color */
-      --bs-btn-hover-color: #212529;
-      --bs-btn-hover-bg: #ffe76e;
-      /* Darkens yellow on hover */
-      --bs-btn-hover-border-color: #ebd04d;
-      --bs-btn-active-color: #212529;
-      --bs-btn-active-bg: #ffdf42;
-      /* Darkens yellow when clicked */
-      --bs-btn-active-border-color: #e0c128;
-      --bs-btn-focus-shadow-rgb: 242, 223, 126;
     }
   }
 
@@ -268,6 +268,7 @@ html {
 
       .card {
         min-height: 19rem;
+
         @media (min-width: 768px) {
           min-height: 27rem;
         }
@@ -284,6 +285,51 @@ html {
         object-fit: cover;
         object-position: top center;
       }
+    }
+  }
+
+  .google-sheet-embed {
+    width:100%;
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cell-yellow {
+      background-color: #fff2cc;
+    }
+
+    .cell-green {
+      background-color: #d9ead3;
+    }
+
+    .cell-red {
+      background-color: #f4cccc;
+    }
+
+    .cell-orange {
+      background-color: #fce5cd;
+    }
+
+    :is(th, .cell-header){
+      background-color: #30580B;
+      color: #ffffff;
+      font-weight: bold;
+      border: 2px solid #000000;
+    }
+
+    .cell-header {
+      text-align: right;
+    }
+
+    th {
+      text-align: center;
+    }
+
+    td {
+      border: 1px solid #999999;
     }
   }
 }
