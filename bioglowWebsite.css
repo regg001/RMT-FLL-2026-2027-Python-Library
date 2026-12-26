@@ -241,6 +241,8 @@ html {
       }
 
       .card {
+        min-height: 36rem;
+
         @media (min-width: 768px) {
           min-height: 22rem;
         }
@@ -265,6 +267,7 @@ html {
       max-width: 100%;
 
       .card {
+        min-height: 19rem;
         @media (min-width: 768px) {
           min-height: 27rem;
         }
