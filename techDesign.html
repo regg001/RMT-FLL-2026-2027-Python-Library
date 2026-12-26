@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team R.M.T.</title>
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="bioglowWebsite.css">
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -25%" tabindex="0"
+  class="teamProfile">
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar sticky-top navbar-expand-md text-white">
+    <div class="container-fluid">
+
+      <!-- Logo/Brand -->
+      <a class="navbar-brand" href="teamProfile.html">
+        <img src="Images/BIOGLOWlogo.png" alt="Logo" width="100" height="40" class="d-inline-block align-text-center">
+      </a>
+      <!---------------->
+
+      <!-- Main Content/Drawer -->
+      <button class="navbar-toggler position-relative" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarTopDrawer" aria-controls="navbarTopDrawer" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarTopDrawer">
+        <!-- Drawer Close -->
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link active dropdown-toggle text-white" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false" aria-current="page" href="teamProfile.html">Team
+                Profile</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item text-white" href="#teamOverview">Team Overview</a></li>
+                <hr class="dropdown-divider border-white opacity-100">
+                <li><a class="dropdown-item text-white" href="#documentation">Documentation</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-white" href="techDesign.html" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Technical Design
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item text-white" href="#">Mission Strategy</a></li>
+                <hr class="dropdown-divider border-white opacity-100">
+                <li><a class="dropdown-item text-white" href="#">Mechanical Design</a></li>
+                <hr class="dropdown-divider border-white opacity-100">
+                <li><a class="dropdown-item text-white" href="#">Programming</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#">Innovation Project</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Content Close -->
+    </div>
+  </nav>
+
+  <br>
+
+  <section class="Opening">
+    <div class="bg-img w-100 d-flex align-items-center py-5">
+      <div class="container py-4">
+        <div class="row align-items-center gy-4">
+          <!-- Left Column: Header -->
+          <div class="col-md-7 text-start">
+            <h1 class="overlay-heading text-dark fw-bold mb-4">
+              We're Team R.M.T.</h1>
+            <p class="overlay-subtext text-dark mb-0">
+              Join us on our robotics experience and stay for the ride!</p>
+          </div>
+          <!-- Right Column: Buttons -->
+          <div class="col-md-5 d-flex flex-column align-items-stretch align-items-md-end gap-3">
+            <a href="#" class="btn btn-rmt-yellow px-4 py-3 text-center text-md-end">
+              Check Out Our Innovation Project &rarr;
+            </a>
+            <a href="#" class="btn btn-rmt-yellow px-4 py-3 text-center text-md-end">
+              Check Out Our Technical Design &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <br><br>
+  <section id="teamOverview" class="scroll-target">
+
+    <h1 class="fw-bold text-decoration-underline text-center">Team Overview</h1>
+
+    <section class="Member-Profiles py-5">
+    </section>
+  </section>
+  <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="bioglowWebsite.js"></script>
+
+</body>
+
+</html>
