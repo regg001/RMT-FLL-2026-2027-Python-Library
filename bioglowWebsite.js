@@ -8,14 +8,15 @@ const initNavbarDropdowns = () => {
 
   dropdownToggles.forEach(toggle => {
     toggle.addEventListener('click', (e) => {
-      const targetHref = toggle.getAttribute('href');
+      if (window.innerWidth >= 768) {
+        e.stopImmediatePropagation();
 
-      //On desktop, clicking parent navigates to its href
-      if (window.innerWidth >= 768 && targetHref && targetHref !== '#') {
-        e.parentDefault();
-        window.location.href = targetHref
+        const targetHref = toggle.getAttribute('href');
+        if (targetHref && targetHref !== '#') {
+          window.location.href = targetHref;
+        }
       }
-    });
+    }, true);
   });
 };
 
@@ -75,22 +76,22 @@ const initEqualizedCarousel = (carouselId) => {
     }
   };
 
-    // Recalculate when container resizes
-    const resizeObserver = new ResizeObserver(equalizeCards);
-    resizeObserver.observe(carousel);
+  // Recalculate when container resizes
+  const resizeObserver = new ResizeObserver(equalizeCards);
+  resizeObserver.observe(carousel);
 
-    carousel.querySelectorAll('img').forEach(img => {
-      if (!img.complete) {
-        img.addEventListener('load', equalizeCards, { once: true });
-      }
-    });
+  carousel.querySelectorAll('img').forEach(img => {
+    if (!img.complete) {
+      img.addEventListener('load', equalizeCards, { once: true });
+    }
+  });
 
-    window.addEventListener('load', equalizeCards);
-    document.fonts?.ready.then(equalizeCards);
-    equalizeCards();
-  };
+  window.addEventListener('load', equalizeCards);
+  document.fonts?.ready.then(equalizeCards);
+  equalizeCards();
+};
 
-  /*-----------------------------------------------------------
-    INITIALIZE COMPONENTS
-  -----------------------------------------------------------*/
+/*-----------------------------------------------------------
+  INITIALIZE COMPONENTS
+-----------------------------------------------------------*/
 ['carouselProfiles', 'sharingOutreach'].forEach(initEqualizedCarousel);

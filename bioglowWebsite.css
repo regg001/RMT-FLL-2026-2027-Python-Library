@@ -8,8 +8,13 @@
   /* Sets font family for all pages and elements */
 }
 
-[id] {
-  scroll-margin-top: 5.5rem;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+
+  @media (min-width: 768px) {
+    scroll-padding-top: 6.5rem;
+  }
 }
 
 /*---------------------------------------------------------------------------
