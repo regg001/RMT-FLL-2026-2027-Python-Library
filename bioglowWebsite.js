@@ -7,7 +7,7 @@ const initNavbarDropdowns = () => {
   const dropdownToggles = document.querySelectorAll('.navbar .dropdown-toggle');
 
   dropdownToggles.forEach(toggle => {
-    toggler.addEventListener('click', (e) => {
+    toggle.addEventListener('click', (e) => {
       const targetHref = toggle.getAttribute('href');
 
       //On desktop, clicking parent navigates to its href
