@@ -1,5 +1,27 @@
 "use strict";
 
+/*-----------------------------------------------------------
+  NAVBAR DROPDOWN HOVER / CLICK HANDLER (Applies to all Navbar dropdowns)
+-----------------------------------------------------------*/
+const initNavbarDropdowns = () => {
+  const dropdownToggles = document.querySelectorAll('.navbar .dropdown-toggle');
+
+  dropdownToggles.forEach(toggle => {
+    toggler.addEventListener('click', (e) => {
+      const targetHref = toggle.getAttribute('href');
+
+      //On desktop, clicking parent navigates to its href
+      if (window.innerWidth >= 768 && targetHref && targetHref !== '#') {
+        e.parentDefault();
+        window.location.href = targetHref
+      }
+    });
+  });
+};
+
+/*-----------------------------------------------------------
+  EQUALIZED CAROUSEL HANDLER (Applies to all listed carousel IDs)
+-----------------------------------------------------------*/
 const initEqualizedCarousel = (carouselId) => {
   const carousel = document.getElementById(carouselId);
   if (!carousel) return;
@@ -68,4 +90,7 @@ const initEqualizedCarousel = (carouselId) => {
     equalizeCards();
   };
 
+  /*-----------------------------------------------------------
+    INITIALIZE COMPONENTS
+  -----------------------------------------------------------*/
 ['carouselProfiles', 'sharingOutreach'].forEach(initEqualizedCarousel);
