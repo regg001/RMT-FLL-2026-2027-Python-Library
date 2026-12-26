@@ -15,7 +15,7 @@ html {
   scroll-behavior: smooth;
 }
 
-.scroll-target [id] {
+.scroll-target[id] {
   scroll-margin-top: 5rem;
 
   @media (min-width: 768px) {
@@ -136,16 +136,18 @@ html {
       width: 100%;
       display: flex;
       flex-direction: column;
+      background-color: #fff0a2ff;
 
       >.row {
-        flex: 1;
+        flex: 1 1 auto;
       }
     }
 
     .card-body {
       background-color: #fff0a2ff;
       /* Sets the background color of the card body */
-      flex: 1;
+      height: 100%;
+      flex: 1 1 auto;
       /* Ensures the card body takes up the full height of the card */
       padding: clamp(0.75rem, 2.5vw, 1.25rem);
 
@@ -238,7 +240,11 @@ html {
         max-width: 100%;
       }
 
-
+      .card {
+        @media (min-width: 768px) {
+          min-height: 22rem;
+        }
+      }
 
       .card img {
         width: 100%;
@@ -257,6 +263,12 @@ html {
     &#sharingOutreach {
       width: 100%;
       max-width: 100%;
+
+      .card {
+        @media (min-width: 768px) {
+          min-height: 27rem;
+        }
+      }
 
       .carousel-inner {
         border-radius: 0.375rem;
