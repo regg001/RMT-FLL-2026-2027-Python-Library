@@ -65,7 +65,7 @@ const initAnchorScroll = () => {
   EQUALIZED CAROUSEL HANDLER (Applies to all listed carousel IDs)
 -----------------------------------------------------------*/
 const initCarousel = () => {
-  ['carouselProfiles', 'sharingOutreach'].forEach(id => {
+  ['carouselProfiles', 'carouselOutreach', 'carouselAccomplishments'].forEach(id => {
     const carousel = document.getElementById(id);
     if (!carousel) return;
     new bootstrap.Carousel(carousel, {

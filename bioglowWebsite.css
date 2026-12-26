@@ -129,7 +129,7 @@ html {
     }
   }
 
-  :is(#carouselProfiles, #sharingOutreach) {
+  :is(#carouselProfiles, #carouselOutreach, #carouselAccomplishments) {
     touch-action: pan-y;
 
     .card {
@@ -262,7 +262,7 @@ html {
 
     }
 
-    &#sharingOutreach {
+    &:is(#carouselOutreach, #carouselAccomplishments) {
       width: 100%;
       max-width: 100%;
 
