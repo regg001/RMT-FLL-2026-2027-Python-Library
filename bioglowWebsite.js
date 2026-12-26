@@ -1,18 +1,24 @@
 "use strict";
 
-const profileCarousel = document.getElementById('carouselProfiles');
-if (profileCarousel) {
-  new bootstrap.Carousel(profileCarousel, {
-    interval: false, // Prevents auto-sliding
-    touch: true, // Enables immediate touch response
+const initEqualizedCarousel = (carouselId) => {
+  const carousel = document.getElementById(carouselId);
+  if (!carousel) return;
+
+  // 1. Initialize Bootstrap carousel (no auto-slide + responsive touch)
+  new bootstrap.Carousel(carousel, {
+    interval: false,
+    touch: true,
   });
 
-  const equalizeProfileCards = () => {
-    const items = profileCarousel.querySelectorAll('.carousel-item');
-    const cards = profileCarousel.querySelectorAll('.card');
+  // 2. Equalize slide/card heights to the tallest item
+  const equalizeCards = () => {
+    const items = carousel.querySelectorAll('.carousel-item');
+    const cards = carousel.querySelectorAll('.card');
+    if (!cards.length) return;
+
     let maxHeight = 0;
 
-    //Reset heights so they can recalculate cleanly on resize
+    //Reset min-heights so cards can shrink
     cards.forEach(card => (card.style.minHeight = ''));
 
     items.forEach(item => {
@@ -26,24 +32,40 @@ if (profileCarousel) {
         const prevDisplay = item.style.display;
         const prevPosition = item.style.position;
         const prevVisibility = item.style.visibility;
+        const prevWidth = item.style.width;
 
         item.style.display = 'block';
         item.style.position = 'absolute';
         item.style.visibility = 'hidden';
+        item.style.width = '100%';
 
         maxHeight = Math.max(maxHeight, card.offsetHeight);
 
         item.style.display = prevDisplay;
         item.style.position = prevPosition;
         item.style.visibility = prevVisibility;
+        item.style.width = prevWidth
       }
     });
 
-    cards.forEach(card => (card.style.minHeight = `${maxHeight}px`));
+    if (maxHeight > 0) {
+      cards.forEach(card => (card.style.minHeight = `${maxHeight}px`));
+    }
   };
 
-  window.addEventListener('load', equalizeProfileCards);
-  window.addEventListener('resize', equalizeProfileCards);
-  document.fonts?.ready.then(equalizeProfileCards);
-  equalizeProfileCards();
-}
+    // Recalculate when container resizes
+    const resizeObserver = new ResizeObserver(equalizeCards);
+    resizeObserver.observe(carousel);
+
+    carousel.querySelectorAll('img').forEach(img => {
+      if (!img.complete) {
+        img.addEventListener('load', equalizeCards, { once: true });
+      }
+    });
+
+    window.addEventListener('load', equalizeCards);
+    document.fonts?.ready.then(equalizeCards);
+    equalizeCards();
+  };
+
+['carouselProfiles', 'sharingOutreach'].forEach(initEqualizedCarousel);

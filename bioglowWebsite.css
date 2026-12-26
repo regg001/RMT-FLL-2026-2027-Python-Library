@@ -78,10 +78,20 @@
   :is(#carouselProfiles, #sharingOutreach) {
     touch-action: pan-y;
 
+    .card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+
+      >.row {
+        flex: 1;
+      }
+    }
+
     .card-body {
       background-color: #fff0a2ff;
       /* Sets the background color of the card body */
-      height: 100%;
+      flex: 1;
       /* Ensures the card body takes up the full height of the card */
       padding: clamp(0.75rem, 2.5vw, 1.25rem);
 
@@ -174,15 +184,7 @@
         max-width: 100%;
       }
 
-      .card {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
 
-        >.row {
-          flex: 1;
-        }
-      }
 
       .card img {
         width: 100%;
