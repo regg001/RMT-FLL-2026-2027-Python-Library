@@ -78,6 +78,27 @@
   :is(#carouselProfiles, #sharingOutreach) {
     touch-action: pan-y;
 
+    .card-body {
+      background-color: #fff0a2ff;
+      /* Sets the background color of the card body */
+      height: 100%;
+      /* Ensures the card body takes up the full height of the card */
+      padding: clamp(0.75rem, 2.5vw, 1.25rem);
+
+      :is(.card-title, .card-text) {
+        margin-bottom: clamp(0.35rem, 1vw, 0.75rem);
+        color: #30580B;
+      }
+
+      .card-title {
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      }
+
+      .card-text {
+        font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+      }
+    }
+
     .carousel-indicators {
       position: absolute;
       margin-top: 0.5rem;
@@ -174,26 +195,7 @@
         }
       }
 
-      .card-body {
-        background-color: #fff0a2ff;
-        /* Sets the background color of the card body */
-        height: 100%;
-        /* Ensures the card body takes up the full height of the card */
-        padding: clamp(0.75rem, 2.5vw, 1.25rem);
 
-        :is(.card-title, .card-text) {
-          margin-bottom: clamp(0.35rem, 1vw, 0.75rem);
-          color: #30580B;
-        }
-
-        .card-title {
-          font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-        }
-
-        .card-text {
-          font-size: clamp(0.85rem, 1.8vw, 1.1rem);
-        }
-      }
     }
 
     &#sharingOutreach {

@@ -390,29 +390,67 @@
 								aria-current="true" aria-label="Slide 1"></button>
 							<button type="button" data-bs-target="#sharingOutreach" data-bs-slide-to="1"
 								aria-label="Slide 2"></button>
+							<button type="button" data-bs-target="#sharingOutreach" data-bs-slide-to="2"
+								aria-label="Slide 3"></button>
+							<button type="button" data-bs-target="#sharingOutreach" data-bs-slide-to="3"
+								aria-label="Slide 4"></button>
 
 						</div>
 						<div class="carousel-inner">
 							<div class="carousel-item active">
-								<img src="Images/Image Carousel/Unearthed_BTFRC.jpg" class="d-block w-100">
+								<div class="card mb-3">
+									<img src="Images/Image Carousel/Unearthed_BTFRC.jpg" class="card-img-top d-block w-100">
+									<div class="card-body">
+										<p class="card-text text-center">Our team sharing our UNEARTHED Innovation & Tech Design with the
+											Brookyln Tech Tech Knights, FRC Team 355.</p>
+									</div>
+								</div>
 							</div>
+							<div class="carousel-item">
+								<div class="card mb-3">
+									<img src="Images/Image Carousel/Unearthed_Gothem.png" class="card-img-top d-block w-100">
+									<div class="card-body">
+										<p class="card-text text-center">Part of our team at FRC Gothem Tech Qualifiers, sharing our
+											UNEARTHED Innovation & Tech Design with [Important Person].</p>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-item">
+								<div class="card mb-3">
+									<img src="Images/Image Carousel/Unearthed_Wendy-1.png" class="card-img-top d-block w-100">
+									<div class="card-body">
+										<p class="card-text text-center">Our team sharing our UNEARTHED Innovation with our mentor, Civil
+											Engineer Wendy Ho.</p>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-item">
+								<div class="card mb-3">
+									<img src="Images/Image Carousel/Unearthed_ftc.jpg" class="card-img-top d-block w-100">
+									<div class="card-body">
+										<p class="card-text text-center">Our team sharing our UNEARTHED Innovation & Tech Design with [Team
+											Number] FTC Team.</p>
+									</div>
+								</div>
+							</div>
+							<button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#sharingOutreach"
+								data-bs-slide="prev">
+								<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+								<span class="visually-hidden">Previous</span>
+							</button>
+							<button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#sharingOutreach"
+								data-bs-slide="next">
+								<span class="carousel-control-next-icon" aria-hidden="true"></span>
+								<span class="visually-hidden">Next</span>
+							</button>
 						</div>
-						<button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#sharingOutreach"
-							data-bs-slide="prev">
-							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Previous</span>
-						</button>
-						<button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#sharingOutreach"
-							data-bs-slide="next">
-							<span class="carousel-control-next-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Next</span>
-						</button>
 					</div>
 				</div>
 				<div class="col-12 col-lg-5 offset-lg-1 text-center text-lg-start">
 					<h2 class="fw-bold mb-3 text-decoration-underline">Sharing and Outreach</h2>
 					<p class="mb-4">Across our many years competing as a team, we've shared our projects and experiences with
-						many communities and organizations-from teams competing in FRC, FTC, FLL, VEX, and Junior FLL, to mentors
+						many communities and organizations-from teams competing in FRC, FTC, FLL, VEX, and Junior FLL, to
+						mentors
 						in specialized fields and district representatives.</p>
 					<p><small>&larr; Swipe or click through the carousel to see some examples from 2025-2027!</small></p>
 				</div>
@@ -440,14 +478,14 @@
 				items.forEach(item => {
 					const card = item.querySelector('.card');
 					if (!card) return;
-					
+
 					if (item.classList.contains('active')) {
 						maxHeight = Math.max(maxHeight, card.offsetHeight);
 					} else {
 						//Temporary render off-screen to measure true height
 						const prevDisplay = item.style.display;
 						const prevPosition = item.style.position;
-						const prevVisibility=item.style. visibility;
+						const prevVisibility = item.style.visibility;
 
 						item.style.display = 'block';
 						item.style.position = 'absolute';
