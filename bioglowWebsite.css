@@ -8,18 +8,21 @@
   /* Sets font family for all pages and elements */
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-
-  @media (min-width: 768px) {
-    scroll-padding-top: 6.5rem;
-  }
-}
-
 /*---------------------------------------------------------------------------
   NAVBAR FORMATTING (Shared Across All Pages)
 -----------------------------------------------------------------------------*/
+html {
+  scroll-behavior: smooth;
+}
+
+.scroll-target [id] {
+  scroll-margin-top: 5rem;
+
+  @media (min-width: 768px) {
+    scroll-margin-top: 50rem;
+  }
+}
+
 .navbar {
   background-color: #30580B !important;
   /* Sets the bg color of the main navbar */

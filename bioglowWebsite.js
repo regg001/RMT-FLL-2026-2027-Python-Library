@@ -21,11 +21,11 @@ const initNavbarDropdowns = () => {
 };
 
 /*-----------------------------------------------------------
-MOBILE DRAWER ANCHOR SCROLL FIX (Prevents overshoot when menu collapses)
+ANCHOR SCROLL FIX (Prevents overshoot due to navbar)
 -----------------------------------------------------------*/
-const initMobileAnchorScroll = () => {
+const initAnchorScroll = () => {
+  const nav = document.getElementById('mainNav');
   const drawer = document.getElementById('navbarTopDrawer');
-  if (!drawer) return;
 
   drawer.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', (e) => {
@@ -35,18 +35,29 @@ const initMobileAnchorScroll = () => {
       const targetEl = document.querySelector(targetId);
       if (!targetEl) return;
 
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const scrollToTarget = () => {
+        const navHeight = nav ? nav.offsetHeight : 0;
+        const extraGap = window.innerWidth >= 768 ? 32 : 16;
+        const targetY = targetEl.getBoundingClientRect().top + window.scrollY - navHeight - extraGap;
+
+        window.scrollTo({
+          top: targetY,
+          behavior: 'smooth',
+        });
+      };
+
       //Only intercept whe the mobile drawer is expanded
-      if (window.innerWidth < 768 && drawer.classList.contains('show')) {
-        e.preventDefault();
+      if (drawer && window.innerWidth < 768 && drawer.classList.contains('show')) {
         const bsCollapse = bootstrap.Collapse.getOrCreateInstance(drawer);
-
-        drawer.addEventListener('hidden.bs.collapse', () => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start'});
-        }, { once: true });
-
+        drawer.addEventListener('hidden.bs.collapse', scrollToTarget, { once: true });
         bsCollapse.hide();
+      } else {
+        scrollToTarget();
       }
-    });
+    }, true);
   });
 };
 
@@ -125,5 +136,5 @@ const initEqualizedCarousel = (carouselId) => {
   INITIALIZE COMPONENTS
 -----------------------------------------------------------*/
 initNavbarDropdowns();
-initMobileAnchorScroll();
+initAnchorScroll();
 ['carouselProfiles', 'sharingOutreach'].forEach(initEqualizedCarousel);
