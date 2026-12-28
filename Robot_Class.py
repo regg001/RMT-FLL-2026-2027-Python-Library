@@ -437,7 +437,11 @@ class Robot:
 
         Turn direction is locked in ONCE before the loop starts so an
         overshoot can't swap which wheel is outer vs inner.
+
+        A NEGATIVE speed drives the arc BACKWARD. target_angle still means
+        the heading you want to end at, so the robot backs up while turning.
         """
+        reverse      = speed < 0
         speed        = min(abs(speed), 100)
         curve_ratio  = max(0.0, min(1.0, curve_ratio))
         last_error   = self.get_shortest_error(target_angle)
@@ -468,14 +472,24 @@ class Robot:
 
             inner_pwr = int(pwr * curve_ratio)
 
-            if turning_right:
-                # left = outer, right = inner
-                self.left_motor.dc(pwr)
-                self.right_motor.dc(inner_pwr)
+            if not reverse:
+                if turning_right:
+                    # forward: left = outer, right = inner
+                    self.left_motor.dc(pwr)
+                    self.right_motor.dc(inner_pwr)
+                else:
+                    # forward: right = outer, left = inner
+                    self.right_motor.dc(-pwr)
+                    self.left_motor.dc(-inner_pwr)
             else:
-                # right = outer, left = inner
-                self.right_motor.dc(-pwr)
-                self.left_motor.dc(-inner_pwr)
+                if turning_right:
+                    # backward: right = outer, left = inner (both wheels reverse)
+                    self.right_motor.dc(-pwr)
+                    self.left_motor.dc(-inner_pwr)
+                else:
+                    # backward: left = outer, right = inner (both wheels reverse)
+                    self.left_motor.dc(pwr)
+                    self.right_motor.dc(inner_pwr)
 
             last_error   = error
             peak_load    = max(peak_load, self._peak_load())
