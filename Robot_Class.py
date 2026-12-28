@@ -257,7 +257,7 @@ class Robot:
         print("Average Error per Move:    {:.2f}°".format(avg_err))
         print("Net Bias (Systemic Drift): {:+.2f}°".format(bias))
         print("Average Peak Load:         {:.0f}%".format(avg_load))
-
+9
         print("-" * W)
         print("Worst Move: {} -> {}° | error {:+.2f}°".format(
             worst_name, worst_tgt, worst_err))
