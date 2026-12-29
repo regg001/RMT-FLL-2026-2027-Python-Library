@@ -3,11 +3,11 @@ from Robot_Class import Robot, Port
 def main():
     bot = Robot()
     bot.gyro_reset()
-    bot.straight(525,250)
+    bot.straight(580,250)
     bot.turn_tank(-70,50)
     bot.turn_tank(0,50)
     bot.straight(-650,2000)  
-
+    
     
     
     
