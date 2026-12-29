@@ -35,6 +35,9 @@ while True:
     elif selected == "3":
         import Motor_test
         Motor_test.main()
+    elif selected == "5":
+        import Run_5
+        Run_5.main()
 
     # Force the previous Robot()'s Motor objects to release their
     # ports now, instead of waiting for MicroPython's GC to get to
