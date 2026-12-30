@@ -9,9 +9,16 @@ def main():
 
     bot.straight(450, 400)
     bot.move_attachment(Port.B, -25, 300)
-    bot.straight(-150, 400)
-    bot.move_attachment(Port.B, 60, 50)
-    bot.straight(-250, 400)
+    bot.straight(-135, 400)
+    bot.move_attachment(Port.B, 50, 50)
+    bot.straight(-200, 400)
+    bot.turn_tank(-20, 60)
+    bot.straight(515, 300, -20)
+    bot.turn_tank(90, 70)
+    bot.straight(150, 300, 90)
+    bot.straight(-100, 300, 90)
+    bot.turn_tank(160, 60)
+    bot.straight(600, 400, 160)
 
     # Old route, kept for reference:
     # bot.straight(600, 300)
