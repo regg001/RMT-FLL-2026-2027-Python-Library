@@ -2,40 +2,53 @@ import gc
 
 from pybricks.tools import hub_menu, wait
 
+import Run_1
+import Run_1_5
+import Run_2
+import Test_run3
+import Run_4
+import Run_5
+import Run_5B
+
 # ============================================================
 # menu.py — FLL 2026-2027 Mission Selector
 #
 # HOW TO USE:
 #   1. Press F5 on THIS file (menu.py) to upload to the hub
-#   2. Pybricks will automatically download all mission files
-#   3. Use LEFT / RIGHT to scroll through missions
-#   4. Press CENTER to launch the selected mission
-#   5. When the mission finishes, the menu shows again
+#   2. All the run files imported above are uploaded with it
+#   3. Use LEFT / RIGHT to scroll through the runs
+#   4. Press CENTER to launch the selected run
+#   5. When the run finishes, the menu shows again
 #      automatically — no re-upload needed
 #
-# TO ADD A MISSION:
-#   1. Create a new file e.g. mission6.py (with a main() function)
-#   2. Add "6" to the hub_menu() call below
-#   3. Add an elif for selected == "6"
-#   4. Re-upload menu.py — it will pull in the new file too
+# TO ADD A RUN:
+#   1. Create the run file (it must have a main() function)
+#   2. Import it at the top of this file
+#   3. Add a line to RUNS below
 #
-# REMEMBER: Any time you change a mission file, re-upload
-# menu.py so the hub gets the latest version of everything.
+# REMEMBER: Any time you change a run file, save it and
+# re-upload menu.py so the hub gets the latest version.
 # ============================================================
 
-while True:
-    selected = hub_menu("1", "2", "3", "4", "5")
+# (what the hub shows, run file), in the order they scroll.
+# The hub can only show one letter or a number, so Run_1_5 is "A"
+# and Run_5B is "B".
+RUNS = (
+    ("1", Run_1),
+    ("A", Run_1_5),
+    ("2", Run_2),
+    ("3", Test_run3),
+    ("4", Run_4),
+    ("5", Run_5),
+    ("B", Run_5B),
+)
 
-    if selected == "1":
-        import Run_1
-        Run_1.main()
-    elif selected == "2":
-        import Run_2
-        Run_2.main()
-    elif selected == "3":
-        
-    elif selected == "5":
-        Run_5.main()
+while True:
+    selected = hub_menu(*[label for label, run in RUNS])
+
+    for label, run in RUNS:
+        if label == selected:
+            run.main()
 
     # Force the previous Robot()'s Motor objects to release their
     # ports now, instead of waiting for MicroPython's GC to get to

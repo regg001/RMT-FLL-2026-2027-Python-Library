@@ -1,5 +1,5 @@
 from Robot_Class import Robot, Port
-
+# Grab seed lifting branch for small seed + window to the past
 def main():
     bot = Robot(attach_ports=(Port.B, Port.A))
     bot.gyro_reset()
