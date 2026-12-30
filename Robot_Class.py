@@ -21,6 +21,9 @@ from pybricks.tools import wait, StopWatch
 #     own signed error (was using the overall bias sign).
 #   turn_curve default timeout raised to 2000 ms.
 #   Unused sensor imports and the test main() removed.
+#   execute() added (ported from SPIKE Prime): drives while up to
+#     two attachments move. straight() gained optional start_speed
+#     and end_speed; leaving them out drives exactly as before.
 #
 #   Carried from the newer copy:
 #     Speed capped at 100 in all turns (dc() is a percent).
@@ -280,7 +283,8 @@ class Robot:
     # MOVEMENT METHODS
     # ────────────────────────────────────────────────────────────────────────
 
-    def straight(self, distance_mm, speed, target_heading=None, timeout=10000):
+    def straight(self, distance_mm, speed, target_heading=None, timeout=10000,
+                 start_speed=None, end_speed=None):
         """
         Drive straight for a distance while holding an absolute heading.
 
@@ -288,7 +292,12 @@ class Robot:
         (e.g. the angle of the turn you just made). If left as None it
         holds whatever heading the robot is at now, which carries any
         leftover turn error into the drive.
+
+        start_speed / end_speed (mm/s) set the lowest speed of the ramp up
+        and ramp down. Left as None, both use STR_FLOOR.
         """
+        if start_speed is None: start_speed = self.STR_FLOOR
+        if end_speed is None:   end_speed   = self.STR_FLOOR
         if target_heading is None:
             target_heading = self.get_yaw()
         direction  = 1 if distance_mm > 0 else -1
@@ -309,9 +318,9 @@ class Robot:
                 break
             dist_remaining = target_deg - current_dist
             if current_dist < self.ACCEL_ZONE:
-                current_speed = max(self.STR_FLOOR, (current_dist / self.ACCEL_ZONE) * speed)
+                current_speed = max(start_speed, (current_dist / self.ACCEL_ZONE) * speed)
             elif dist_remaining < self.DECEL_ZONE:
-                current_speed = max(self.STR_FLOOR, (dist_remaining / self.DECEL_ZONE) * speed)
+                current_speed = max(end_speed, (dist_remaining / self.DECEL_ZONE) * speed)
             else:
                 current_speed = speed
             error    = self.get_shortest_error(target_heading)
@@ -532,3 +541,68 @@ class Robot:
                 break
             wait(10)
         m.stop()
+
+    def _wait_attachment(self, port, timeout):
+        """Wait until an attachment finishes, stalls, or times out."""
+        if port not in self.attachments:
+            return
+        m = self.attachments[port]
+        self.timer.reset()
+        while not m.done():
+            if m.stalled() or self.timer.time() > timeout:
+                print("WARNING: attachment on {} did not reach its target".format(port))
+                m.hold()  # stop pushing, hold where it is
+                break
+            wait(10)
+
+    # ────────────────────────────────────────────────────────────────────────
+    # COMBINED MOVES
+    # ────────────────────────────────────────────────────────────────────────
+
+    def execute(self, distance_mm, speed, target_heading=None, turn_speed=None,
+                a_port=None, a_degrees=0, a_speed=500,
+                b_port=None, b_degrees=0, b_speed=500,
+                pause=0, align_threshold=1.0,
+                start_speed=None, end_speed=None, attach_timeout=3000):
+        """
+        Start up to two attachments, optionally pause, then drive straight
+        while they move. Returns once the drive and both attachments finish.
+
+        distance_mm / speed:   drive distance (mm) and speed (mm/s).
+                               Negative distance drives backward.
+        target_heading:        heading to hold; None locks the current one.
+        turn_speed:            if set (1-100), tank turn to target_heading
+                               first when off by more than align_threshold.
+        a_/b_ degrees, speed:  attachment angle (deg) and speed (deg/s).
+        pause:                 ms to delay the wheels, not the arms.
+        start_speed/end_speed: ramp speeds (mm/s), see straight().
+        attach_timeout:        max ms to wait per attachment after the drive.
+
+            bot.execute(400, 250, target_heading=0,
+                        a_port=Port.F, a_degrees=180, a_speed=500)
+        """
+        # Lock the heading before the arms move and nudge the robot
+        if target_heading is None:
+            target_heading = self.get_yaw()
+
+        # 1. Start both attachments in the background
+        if a_port is not None:
+            self.move_attachment(a_port, a_degrees, a_speed, wait_done=False)
+        if b_port is not None:
+            self.move_attachment(b_port, b_degrees, b_speed, wait_done=False)
+
+        # 2. Optional pause (delays wheels, not arms)
+        if pause > 0:
+            wait(pause)
+
+        # 3. Align if asked, then drive
+        if turn_speed is not None and abs(self.get_shortest_error(target_heading)) > align_threshold:
+            self.turn_tank(target_heading, turn_speed)
+        self.straight(distance_mm, speed, target_heading,
+                      start_speed=start_speed, end_speed=end_speed)
+
+        # 4. Wait for both attachments to finish before returning
+        if a_port is not None:
+            self._wait_attachment(a_port, attach_timeout)
+        if b_port is not None:
+            self._wait_attachment(b_port, attach_timeout)
