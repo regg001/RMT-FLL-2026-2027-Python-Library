@@ -5,13 +5,13 @@ def main():
     bot = Robot(attach_ports=(Port.B, Port.A))
     bot.gyro_reset()
 
-    bot.move_attachment(Port.B, 95, 200)
+    bot.move_attachment(Port.B, 90, 400)
 
-    bot.straight(450, 300)
+    bot.straight(450, 400)
     bot.move_attachment(Port.B, -25, 300)
-    bot.straight(-150, 200)
+    bot.straight(-150, 400)
     bot.move_attachment(Port.B, 60, 50)
-    bot.straight(-250, 200)
+    bot.straight(-250, 400)
 
     # Old route, kept for reference:
     # bot.straight(600, 300)
