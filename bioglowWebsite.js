@@ -66,16 +66,19 @@ SCROLLSPY CROSS-PAGE HANDLER
 -----------------------------------------------------------*/
 const initPageNavigation = () => {
   const currentPage = window.location.pathname.split('/').pop();
-  const sectionLinks = document.querySelectorAll('[data-team-section]');
 
-  sectionLinks.forEach(link => {
+  document.querySelectorAll('[data-team-section]').forEach(link => {
     const sectionId = link.dataset.teamSection;
+    const targetPage = link.dataset.teamPage;
 
-    if (currentPage === 'teamProfile.html') {
-      link.setAttribute('href', `#${sectionId}`);
-    } else {
-      link.setAttribute('href', `teamProfile.html#${sectionId}`);
-    }
+    if (!sectionId || !targetPage) return;
+
+    link.setAttribute(
+      'href',
+      currentPage === targetPage
+        ? `#${sectionId}`
+        : `${targetPage}#${sectionId}`
+    );
   });
 
   const scrollToHash = () => {
@@ -84,48 +87,30 @@ const initPageNavigation = () => {
     const target = document.querySelector(window.location.hash);
     if (!target) return;
 
-    const scroll = () => {
-      const nav = document.getElementById('mainNav');
-      const navHeight = nav ? nav.offsetHeight : 0;
-      const extraGap = window.innerWidth >= 768 ? 32 : 16;
-      const targetY = 
-        target.getBoundingClientRect().top +
-        window.scrollY -
-        navHeight -
-        extraGap;
-
-      window.scrollTo({ top: targetY, beavior: 'auto'});
-    };
-
     requestAnimationFrame(() => {
-      requestAnimationFrame(scroll);
+      requestAnimationFrame(() => {
+        const nav = document.getElementById('mainNav');
+        const navHeight = nav ? nav.offsetHeight : 0;
+        const extraGap = window.innerWidth >= 768 ? 32 : 16;
+        const targetY =
+          target.getBoundingClientRect().top +
+          window.scrollY -
+          navHeight -
+          extraGap;
+
+        window.scrollTo({
+          top: targetY,
+          behavior: 'auto'
+        });
+      });
     });
   };
 
   window.addEventListener('hashchange', scrollToHash);
   window.addEventListener('load', scrollToHash);
 
-  if(document.readyState === 'complete') {
+  if (document.readyState === 'complete') {
     scrollToHash()
-  }
-};
-
-/*-----------------------------------------------------------
-ACTIVE PAGE HANDLER
------------------------------------------------------------*/
-const setActivePageNavigation = () => {
-  const currentPage = window.location.pathname.split('/').pop();
-
-  document.querySelectorAll('#mainNav .nav-link').forEach(link => {
-    link.classList.remove('active');
-  });
-
-  const teamLink = document.querySelector(
-    '#mainNav a[href="teamProfile.html"], #mainNav a[href="#"]'
-  );
-
-  if (currentPage === 'teamProfile.html' && teamLink) {
-    teamLink.classList.add('active');
   }
 };
 /*-----------------------------------------------------------
@@ -192,7 +177,7 @@ const initGoogleSheets = () => {
             if (redCells.has(cellId)) classes.push("cell-red");
             if (orangeCells.has(cellId)) classes.push("cell-orange");
             if (headerCells.has(cellId)) classes.push("cell-header");
-            
+
 
             const classAttr = classes.length ? ` class="${classes.join(" ")}"` : "";
             html += `<${tag} data-cell="${cellId}"${classAttr}>${cell}</${tag}>`;
@@ -214,7 +199,7 @@ const initGoogleSheets = () => {
   INITIALIZE COMPONENTS
 -----------------------------------------------------------*/
 initNavbarDropdowns();
+initPageNavigation();
 initAnchorScroll();
 initCarousel();
 initGoogleSheets();
-initPageNavigation();

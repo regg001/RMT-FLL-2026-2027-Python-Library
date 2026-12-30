@@ -37,18 +37,25 @@
                 aria-expanded="false" href="teamProfile.html">Team
                 Profile</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item text-white" data-team-section="teamOverview" href="#teamOverview">Team Overview</a></li>
+                <li>
+                  <a class="dropdown-item text-white" data-team-section="teamOverview" data-team-page="teamProfile.html"
+                    href="teamProfile.html#teamOverview">
+                    Team Overview
+                  </a>
+                </li>
                 <hr class="dropdown-divider border-white opacity-100">
-                <li><a class="dropdown-item text-white" data-team-section="documentation" href="#documentation">Documentation</a></li>
+                <li><a class="dropdown-item text-white" data-team-section="documentation"
+                    data-team-page="teamProfile.html" href="teamProfile.html#documentation">Documentation</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
-              <a class="nav-link active dropdown-toggle text-white" href="techDesign.html" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false" aria-current="page">
+              <a class="nav-link active dropdown-toggle text-white" href="techDesign.html" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false" aria-current="page">
                 Technical Design
               </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item text-white" href="#">Mission Strategy</a></li>
+                <li><a class="dropdown-item text-white" data-team-section="missionStrat" data-team-page="techDesign.html" href="#missionStrat">Mission
+                    Strategy</a></li>
                 <hr class="dropdown-divider border-white opacity-100">
                 <li><a class="dropdown-item text-white" href="#">Mechanical Design</a></li>
                 <hr class="dropdown-divider border-white opacity-100">
@@ -83,8 +90,8 @@
             <a href="#" class="btn btn-rmt-yellow px-4 py-3 text-center text-md-end">
               Check Out Our Innovation Project &rarr;
             </a>
-            <a href="#" class="btn btn-rmt-yellow px-4 py-3 text-center text-md-end">
-              Check Out Our Technical Design &rarr;
+            <a href="teamProfile.html" class="btn btn-rmt-yellow px-4 py-3 text-center text-md-end">
+              Check Out Our Team Profile &rarr;
             </a>
           </div>
         </div>
@@ -92,9 +99,9 @@
     </div>
   </section>
   <br><br>
-  <section id="teamOverview" class="scroll-target">
+  <section id="missionStrat" class="scroll-target">
 
-    <h1 class="fw-bold text-decoration-underline text-center">Team Overview</h1>
+    <h1 class="fw-bold text-decoration-underline text-center">Mission Strategy</h1>
 
     <section class="Member-Profiles py-5">
     </section>
