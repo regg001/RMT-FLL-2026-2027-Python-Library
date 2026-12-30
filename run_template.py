@@ -16,7 +16,12 @@ def main():
     bot.gyro_reset()
 
     # ... your moves here ...
+    bot = Robot(attach_ports=(Port.F, Port.B))
 
+    bot.execute(400, 250, target_heading=0,
+            a_port=Port.F, a_degrees=180, a_speed=500,
+            b_port=Port.B, b_degrees=-90, b_speed=300,
+            pause=200)
     bot.print_diagnostic_report()
 
 
