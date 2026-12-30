@@ -33,10 +33,8 @@ while True:
         import Run_2
         Run_2.main()
     elif selected == "3":
-        import Motor_test
-        Motor_test.main()
+        
     elif selected == "5":
-        import Run_5
         Run_5.main()
 
     # Force the previous Robot()'s Motor objects to release their
