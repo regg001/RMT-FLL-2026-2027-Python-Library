@@ -1,5 +1,6 @@
 from Robot_Class import Robot, Port
-# Keystone Species + Leafcutter Frenzy + Part 2 of that mission too 
+
+# Keystone Species + Leafcutter Frenzy + Part 2 of that mission too
 def main():
     bot = Robot(attach_ports=(Port.B, Port.A))
     bot.gyro_reset()
@@ -22,19 +23,8 @@ def main():
     bot.turn_tank(140,30)
     bot.straight(600,900)
 
-
-
-
-
-
-
-
-
-
-
-    """
-   """ 
     bot.print_diagnostic_report()
+
 
 if __name__ == "__main__":
     main()

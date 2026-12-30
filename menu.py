@@ -3,12 +3,11 @@ import gc
 from pybricks.tools import hub_menu, wait
 
 import Run_1
-import Run_1_5
 import Run_2
-import Test_run3
+import Run_3
 import Run_4
 import Run_5
-import Run_5B
+import Run_6
 
 # ============================================================
 # menu.py — FLL 2026-2027 Mission Selector
@@ -31,16 +30,13 @@ import Run_5B
 # ============================================================
 
 # (what the hub shows, run file), in the order they scroll.
-# The hub can only show one letter or a number, so Run_1_5 is "A"
-# and Run_5B is "B".
 RUNS = (
-    ("1", Run_1),
-    ("A", Run_1_5),
-    ("2", Run_2),
-    ("3", Test_run3),
-    ("4", Run_4),
-    ("5", Run_5),
-    ("B", Run_5B),
+    ("1", Run_1),  # Drone Survey
+    ("2", Run_2),  # Exploding Seeds
+    ("3", Run_3),  # Flip the Rock
+    ("4", Run_4),  # Keystone Species + Leafcutter Frenzy
+    ("5", Run_5),  # Circular support for small tree
+    ("6", Run_6),  # Seed lifting branch + window to the past
 )
 
 while True:
